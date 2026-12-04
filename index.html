@@ -266,7 +266,8 @@ let state=JSON.parse(document.getElementById('state').textContent);
 try{const L=JSON.parse(localStorage.getItem('krill-fam')||'null');if(L&&L.rev>state.rev)state=L}catch(e){}
 const RDAYS=state.days,KDAYS={};
 const KS_NO_CROWN=new Set(['2026-11-13','2026-11-14']); /* not enough Fam players yet for these krillst0ne dives */
-let ui={metric:'avg',range:'all',game:'krillion'};
+/* the game's Standings button opens with ?game=krillst0ne so that tab shows first (it updates itself) */
+let ui={metric:'avg',range:'all',game:new URLSearchParams(location.search).get('game')==='krillst0ne'?'krillst0ne':'krillion'};
 try{Object.assign(ui,JSON.parse(sessionStorage.getItem('krill-fam-ui2')||'{}'))}catch(e){}
 const keepUi=()=>{try{sessionStorage.setItem('krill-fam-ui2',JSON.stringify(ui))}catch(e){}};
 let artifact=null, parsed=[], owner=false;
